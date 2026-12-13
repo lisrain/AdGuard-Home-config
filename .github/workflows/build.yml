@@ -29,6 +29,7 @@ jobs:
 
       - name: Sync shiyi supplement rules
         run: python scripts/sync_shiyi.py
+        # 日志只输出摘要（每节最多 10 条明细），完整内容见 upstream/shiyi.txt
 
       - name: Merge and deduplicate filters
         run: python scripts/merge_filters.py

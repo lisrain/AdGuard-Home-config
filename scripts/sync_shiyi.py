@@ -334,32 +334,45 @@ def _is_rule(text) -> bool:
     return bool(text) and not str(text).startswith("#")
 
 
+MAX_DETAIL = 10  # 每个分节最多列出的明细条数，避免 CI 日志刷屏
+
+
 def write_report(shiyi, manual, body, dropped_dup, dropped_protected, conflicts, allowed_fix):
     date_str = datetime.now().strftime("%Y-%m-%d")
+    block_rules = [x for x in body["block"] if _is_rule(x)]
+    allow_rules = [x for x in body["allow"] if _is_rule(x)]
+
     out = [
         f"=== shiyi 同步报告（{date_str}）===",
         f"来源: {SHIYI_BASE}",
         f"输出: {SHIYI_OUT.relative_to(PROJECT_DIR)}（gitignore，不入库）",
         f"手工规则: {len(manual)} 条（custom/user-rules.txt，脚本不改动）",
+        f"收录: 拦截 {len(block_rules)} 条 / 放行 {len(allow_rules)} 条",
+        f"剔除: 与手工重复 {len(dropped_dup)} 条 / 误杀保护 {len(dropped_protected)} 条",
         "",
     ]
 
     def section(title, items, fmt=lambda x: f"  {x}"):
+        """只列前 MAX_DETAIL 条，完整内容看 shiyi.txt。"""
+        if not items:
+            return
         out.append(f"[{title}] {len(items)} 条")
-        out.extend(fmt(i) for i in items)
+        for item in items[:MAX_DETAIL]:
+            out.append(fmt(item))
+        if len(items) > MAX_DETAIL:
+            out.append(f"  … 其余 {len(items) - MAX_DETAIL} 条省略，见 {SHIYI_OUT.name}")
         out.append("")
 
-    section("写入 shiyi.txt 的拦截规则", [x for x in body["block"] if _is_rule(x)])
-    section("写入 shiyi.txt 的放行规则", [x for x in body["allow"] if _is_rule(x)])
-    section("剔除：与手工规则重复（手工优先）", dropped_dup,
-            lambda x: f"  {x[0]}    ↔ 手工已有一致条目")
     section("剔除：git 历史误杀保护", dropped_protected,
             lambda x: f"  {x[0]}    ← git {x[1]}")
     section("父子域冲突：shiyi 拦截会被手工放行吞掉", conflicts,
             lambda x: f"  {x[0]}    < 手工 {x[1]}")
     section("父子域冲突：shiyi 放行会吞掉手工拦截", allowed_fix,
             lambda x: f"  {x[0]}    > 手工 {', '.join(x[1])}")
-    report = "\n".join(out)
+    section("剔除：与手工规则重复（手工优先）", dropped_dup,
+            lambda x: f"  {x[0]}    ↔ 手工已有一致条目")
+
+    report = "\n".join(out).rstrip() + "\n"
     OUTPUT_DIR.mkdir(exist_ok=True)
     REPORT_PATH.write_text(report, encoding="utf-8")
     return report

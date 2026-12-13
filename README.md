@@ -24,8 +24,8 @@
 
 | 链接 | 说明 |
 |------|------|
-| [filters.txt](https://raw.githubusercontent.com/lisrain/adguard-home-config/refs/heads/master/output/filters.txt) | GitHub 直连 |
-| [filters.txt (镜像)](https://v4.gh-proxy.org/https://raw.githubusercontent.com/lisrain/adguard-home-config/refs/heads/master/output/filters.txt) | 国内镜像 |
+| [filters.txt](https://raw.githubusercontent.com/lisrain/AdGuard-Home-config/refs/heads/master/output/filters.txt) | GitHub 直连 |
+| [filters.txt (镜像)](https://v4.gh-proxy.org/https://raw.githubusercontent.com/lisrain/AdGuard-Home-config/refs/heads/master/output/filters.txt) | 国内镜像 |
 
 ## 导入 AdGuard Home
 
@@ -64,6 +64,9 @@ python scripts/sync_shiyi.py --include-protected   # 忽略误杀保护强制收
 3. 与 `custom/` 手工规则去重 —— **手工优先**，重复条目不写入 shiyi.txt
 4. 剔除 git 历史中被本人账号裁决删除的规则（误杀保护）
 5. 按 shiyi 原始分组输出，附父子域冲突报告
+
+运行日志只打印摘要：先给出收录/剔除的条数，再按分节列出明细，
+每节最多 10 条，超出部分提示「见 shiyi.txt」，避免刷满 CI 日志。
 
 ### 误杀保护规则
 
