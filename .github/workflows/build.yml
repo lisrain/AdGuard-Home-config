@@ -19,11 +19,16 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # sync_shiyi.py 需要读取完整 git 历史做误杀保护
 
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
           python-version: '3.11'
+
+      - name: Sync shiyi supplement rules
+        run: python scripts/sync_shiyi.py
 
       - name: Merge and deduplicate filters
         run: python scripts/merge_filters.py
@@ -42,5 +47,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add output/
-          git diff --staged --quiet || git commit -m "build: auto sync filter lists"
+          git diff --staged --quiet || git commit -m "build: auto sync filter lists [skip ci]"
           git push
