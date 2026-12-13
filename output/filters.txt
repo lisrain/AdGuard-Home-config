@@ -1,9 +1,9 @@
 !Title: AWAvenue Ads Rule
 !--------------------------------------
-!Total lines: 985
+!Total lines: 984
 !Version: 1.7.9-release
-!Update time: 2026-11-16 17:36:05 UTC+8
-!Update content: 新增拦截TopOn聚合与上海领页广告接口8条及崩溃日志与埋点上报域名6条
+!Update time: 2026-12-02 11:21:54 UTC+8
+!Update content: 移除误杀抖音图片的字节通用图片CDN域名p3-tt.byteimg.com fix #222，感谢@ashanzzz
 
 !Homepage: https://github.com/TG-Twilight/AWAvenue-Ads-Rule
 !License: https://github.com/TG-Twilight/AWAvenue-Ads-Rule/blob/main/LICENSE
@@ -59,10 +59,10 @@
 ||ad4.sina.com.cn^
 ||adapi.izuiyou.com^
 ||adapi.yynetwk.com^
-||adash-emas.cn-hangzhou.aliyuncs.com^
+||adash-emas.cn-hangzhou.aliyuncs.com^$important
 ||adashbc.ut.taobao.com^
-||adashx.m.taobao.com^
-||adashxgc.ut.taobao.com^
+||adashx.m.taobao.com^$important
+||adashxgc.ut.taobao.com^$important
 ||adbox.sina.com.cn^
 ||adc.hpplay.cn^
 ||adcanvas.com^
@@ -78,7 +78,7 @@
 ||adexpo.tencentmusic.com^
 ||adfilter.imtt.qq.com^
 ||adguanggao.eee114.com^
-||adimg.uve.weibo.com^
+||adimg.uve.weibo.com^$important
 ||adjust.cn^
 ||adjust.com^
 ||adks.hpplay.cn^
@@ -87,7 +87,7 @@
 ||adm.funshion.com^
 ||adm.zhangyuyidong.cn^
 ||admarketing.yahoo.net^
-||admobile.top^
+||admobile.top^$important
 ||adreq.vivo.com.cn^
 ||ads-api-o.api.leiniao.com^
 ||ads-api.twitter.com^
@@ -99,7 +99,7 @@
 ||ads-shopping.shouqianba.com^
 ||ads-video-al.xhscdn.com^
 ||ads-video-qc.xhscdn.com^
-||ads-vp5.xhscdn.com^
+||ads-vp5.xhscdn.com^$important
 ||ads.95516.com^
 ||ads.adfunlink.com^
 ||ads.auctions.yahoo.com^
@@ -252,7 +252,7 @@
 ||api.jietuhb.com^
 ||api.kingdata.ksyun.com^
 ||api.shanghailingye.cn^
-||api.ssp.xcultur.com^
+||api.ssp.xcultur.com^$important
 ||api.statsig.com^
 ||api.touch-moblie.com^
 ||api.yfanads.com^
@@ -288,13 +288,13 @@
 ||bes-mtj.baidu.com^
 ||bgg.baidu.com^
 ||bianxian.com^
-||bid.shanghailingye.cn^
+||bid.shanghailingye.cn^$important
 ||biz.weibo.com^
 ||bj-td-menta-01-callback.advlion.com^
 ||bj.ad.track.66mobi.com^
 ||books-analytics-events.apple.com^
 ||boost-cmp.hismarttv.com^
-||bootpreload.uve.weibo.com^
+||bootpreload.uve.weibo.com^$important
 ||brandadsstatic.vivo.com.cn^
 ||browser.events.data.msn.cn^
 ||browser.events.data.msn.com^
@@ -357,7 +357,7 @@
 ||d.applvn.com^
 ||da.anythinktech.com^
 ||da.statisticslinks.com^
-||data-sdk-uuid-log.d.meituan.net^
+||data-sdk-uuid-log.d.meituan.net^$important
 ||data.ads.oppomobile.com^
 ||data.chsmarttv.com^
 ||data.mistat.india.xiaomi.com^
@@ -405,7 +405,7 @@
 ||firebaselogging-pa.googleapis.com^
 ||flurry.com^
 ||fp-it.fengkongcloud.com^
-||frontend-perf-service.e.kuaishou.com^
+||frontend-perf-service.e.kuaishou.com^$important
 ||fxgate.baidu.com^
 ||g-adnet.hiaiabc.com^
 ||g-staic.ganjingworld.com^
@@ -419,7 +419,7 @@
 ||geo.yahoo.com^
 ||getui.cn^
 ||ggx.cmvideo.cn^
-||ggx01.miguvideo.com^
+||ggx01.miguvideo.com^$important
 ||ggx03.miguvideo.com^
 ||globalapi.ad.xiaomi.com^
 ||google-analytics.com^
@@ -541,7 +541,7 @@
 ||log-auth.zztfly.com^
 ||log-report.com^
 ||log-sdk.gifshow.com^
-||log-sdk.ksapisrv.com^
+||log-sdk.ksapisrv.com^$important
 ||log-upload-os.hoyoverse.com^
 ||log-upload.mihoyo.com^
 ||log-verify.dutils.com^
@@ -587,7 +587,7 @@
 ||masdkv6.3g.qq.com^
 ||mazu.m.qq.com^
 ||mbdlog.iqiyi.com^
-||medproad.com^
+||medproad.com^$important
 ||metrics.data.hicloud.com^
 ||metrics.icloud.com^
 ||metrics.mzstatic.com^
@@ -643,7 +643,7 @@
 ||open-set-api.shenshiads.com^
 ||open.e.kuaishou.cn^
 ||open.e.kuaishou.com^
-||open.kuaishouzt.com^
+||open.kuaishouzt.com^$important
 ||open.kwaizt.com^
 ||open.snssdk.com^
 ||openadapi.fancydsp.com^
@@ -666,7 +666,6 @@
 ||p2pupgrade.gamedl.qq.com^
 ||p3-be-pack-sign.pglstatp-toutiao.com^
 ||p3-lm.adkwai.com^
-||p3-tt.byteimg.com^
 ||p4-be-pack-sign.pglstatp-toutiao.com^
 ||p5-be-pack-sign.pglstatp-toutiao.com^
 ||p6-be-pack-sign.pglstatp-toutiao.com^
@@ -695,7 +694,7 @@
 ||pos.baidu.com^
 ||prod-mediate-events.applovin.com^
 ||prom-sdkv2.jysper.net^
-||promotion-partner.kuaishou.com^
+||promotion-partner.kuaishou.com^$important
 ||proxy.advp.apple.com^
 ||public.gdtimg.com^
 ||q.i.gdt.qq.com^
@@ -754,7 +753,7 @@
 ||sdk.mobads.adwangmai.com^
 ||sdk.zhangyuyidong.cn^
 ||sdkapi.cloooud.com^
-||sdkapp.uve.weibo.com^
+||sdkapp.uve.weibo.com^$important
 ||sdkauth.hpplay.cn^
 ||sdkconf.avlyun.com^
 ||sdkconfig.ad.intl.xiaomi.com^
@@ -973,20 +972,20 @@
 ||ykad-data.youku.com^
 ||ykad-gateway.youku.com^
 ||ytx-file.110route.cn^
-||yumao.puata.info^
+||yumao.puata.info^$important
 ||zeus.ad.xiaomi.com^
 ||zhihu-web-analytics.zhihu.com^
 ||zjres-ad.kajicam.com^
 ||zxid-m.mobileservice.cn^
 ||1rtb.com^
 ||a.market.xiaomi.com^
-||adintl.cn^
+||adintl.cn^$important
 ||adx.adwangmai.com^
 ||data.hicloud.com^
-||ubixioe.com^
-||vlion.cn^
-||yfanads.com^
-||zhangyuyidong.cn^
+||ubixioe.com^$important
+||vlion.cn^$important
+||yfanads.com^$important
+||zhangyuyidong.cn^$important
 *-ad.sm.cn*
 *-ad.video.yximgs.com*
 *-ad.wtzw.com*
@@ -1000,42 +999,42 @@
 # GitHub Host Start
 
 185.199.108.215              github.githubassets.com
-140.82.114.22                central.github.com
-185.199.109.133              desktop.githubusercontent.com
-185.199.109.133              camo.githubusercontent.com
-185.199.111.133              github.map.fastly.net
-151.101.129.194              github.global.ssl.fastly.net
-140.82.114.4                 gist.github.com
-185.199.111.153              github.io
-140.82.112.3                 github.com
-140.82.113.5                 api.github.com
-185.199.109.133              raw.githubusercontent.com
-185.199.110.133              user-images.githubusercontent.com
-185.199.109.133              favicons.githubusercontent.com
+140.82.113.22                central.github.com
+185.199.110.133              desktop.githubusercontent.com
+185.199.108.133              camo.githubusercontent.com
+185.199.109.133              github.map.fastly.net
+151.101.65.194               github.global.ssl.fastly.net
+48.200.82.112                gist.github.com
+185.199.110.153              github.io
+48.202.10.80                 github.com
+20.29.134.17                 api.github.com
+185.199.108.133              raw.githubusercontent.com
+185.199.109.133              user-images.githubusercontent.com
+185.199.110.133              favicons.githubusercontent.com
 185.199.109.133              avatars5.githubusercontent.com
-185.199.109.133              avatars4.githubusercontent.com
-185.199.108.133              avatars3.githubusercontent.com
-185.199.109.133              avatars2.githubusercontent.com
-185.199.108.133              avatars1.githubusercontent.com
-185.199.110.133              avatars0.githubusercontent.com
-185.199.108.133              avatars.githubusercontent.com
-140.82.113.10                codeload.github.com
-52.217.132.10                github-cloud.s3.amazonaws.com
-16.182.17.202                github-com.s3.amazonaws.com
-52.217.160.170               github-production-release-asset-2e65be.s3.amazonaws.com
-16.15.212.184                github-production-user-asset-6210df.s3.amazonaws.com
-16.15.212.184                github-production-repository-file-5c1aeb.s3.amazonaws.com
+185.199.108.133              avatars4.githubusercontent.com
+185.199.109.133              avatars3.githubusercontent.com
+185.199.110.133              avatars2.githubusercontent.com
+185.199.109.133              avatars1.githubusercontent.com
+185.199.108.133              avatars0.githubusercontent.com
+185.199.109.133              avatars.githubusercontent.com
+20.29.134.24                 codeload.github.com
+16.15.212.119                github-cloud.s3.amazonaws.com
+16.15.169.161                github-com.s3.amazonaws.com
+52.217.87.72                 github-production-release-asset-2e65be.s3.amazonaws.com
+16.15.254.77                 github-production-user-asset-6210df.s3.amazonaws.com
+16.15.236.187                github-production-repository-file-5c1aeb.s3.amazonaws.com
 185.199.108.153              githubstatus.com
-140.82.113.17                github.community
-185.199.110.133              media.githubusercontent.com
-185.199.111.133              objects.githubusercontent.com
-185.199.109.133              raw.github.com
-4.249.131.160                copilot-proxy.githubusercontent.com
+140.82.112.18                github.community
+185.199.108.133              media.githubusercontent.com
+185.199.109.133              objects.githubusercontent.com
+185.199.110.133              raw.github.com
+138.91.182.224               copilot-proxy.githubusercontent.com
 
 # Please Star : https://github.com/ineo6/hosts
 # Mirror Repo : https://gitlab.com/ineo6/hosts
 
-# Update at: 2026-11-16 12:27:40
+# Update at: 2026-12-13 23:26:12
 
 # GitHub Host End
 
@@ -1043,47 +1042,52 @@
 
 
 # Generated by Project Mjolnir
-# Date: 2026-11-16 07:18:20 UTC
+# Date: 2026-12-13 13:18:17 UTC
 # Type: IPv4 Only
 #
 # FCM Domains: mtalk.google.com, mtalk4.google.com, mtalk-staging.google.com...
 # Generated using Go TCP 5228 two-stage ranking: single-shot shortlist, then repeated handshakes scored by median RTT + loss, one IP per /24 (IPv6 /64)
 #
-# Seeds: IPv4=79, IPv6=83
+# Seeds: IPv4=77, IPv6=72
 # Selected: IPv4=12, IPv6=12
 #
 # Probe stats (TCP 5228 handshakes):
-#   142.250.141.188            median=165ms p90=470ms loss=0/20
-#   142.251.2.188              median=168ms p90=470ms loss=0/20
-#   192.179.30.188             median=171ms p90=465ms loss=0/20
-#   172.217.78.188             median=172ms p90=190ms loss=0/20
-#   142.250.99.188             median=180ms p90=202ms loss=0/20
-#   192.179.26.188             median=183ms p90=494ms loss=0/20
-#   142.250.107.188            median=184ms p90=491ms loss=0/20
-#   173.194.43.188             median=184ms p90=486ms loss=0/20
-#   173.194.203.188            median=185ms p90=481ms loss=0/20
-#   172.253.135.188            median=190ms p90=207ms loss=0/20
-#   108.177.122.188            median=204ms p90=512ms loss=0/20
-#   142.250.9.188              median=209ms p90=517ms loss=0/20
+#   142.250.101.188            median=167ms p90=472ms loss=0/20
+#   192.179.30.188             median=171ms p90=476ms loss=0/20
+#   142.250.99.188             median=174ms p90=199ms loss=0/20
+#   142.250.107.188            median=178ms p90=484ms loss=0/20
+#   173.194.202.188            median=178ms p90=199ms loss=0/20
+#   108.177.98.188             median=179ms p90=201ms loss=0/20
+#   74.125.199.188             median=180ms p90=488ms loss=0/20
+#   172.253.117.188            median=181ms p90=197ms loss=0/20
+#   74.125.135.188             median=181ms p90=489ms loss=0/20
+#   172.253.135.188            median=192ms p90=494ms loss=0/20
+#   64.233.176.188             median=209ms p90=515ms loss=0/20
+#   192.179.25.188             median=210ms p90=509ms loss=0/20
 
-142.250.141.188 mtalk.google.com
-142.251.2.188 mtalk4.google.com
-192.179.30.188 mtalk-staging.google.com
-172.217.78.188 mtalk-dev.google.com
-142.250.99.188 alt1-mtalk.google.com
-192.179.26.188 alt2-mtalk.google.com
-142.250.107.188 alt3-mtalk.google.com
-173.194.43.188 alt4-mtalk.google.com
-173.194.203.188 alt5-mtalk.google.com
+142.250.101.188 mtalk.google.com
+192.179.30.188 mtalk4.google.com
+142.250.99.188 mtalk-staging.google.com
+142.250.107.188 mtalk-dev.google.com
+173.194.202.188 alt1-mtalk.google.com
+108.177.98.188 alt2-mtalk.google.com
+74.125.199.188 alt3-mtalk.google.com
+172.253.117.188 alt4-mtalk.google.com
+74.125.135.188 alt5-mtalk.google.com
 172.253.135.188 alt6-mtalk.google.com
-108.177.122.188 alt7-mtalk.google.com
-142.250.9.188 alt8-mtalk.google.com
+64.233.176.188 alt7-mtalk.google.com
+192.179.25.188 alt8-mtalk.google.com
 
 
 
 
-#针对转转App的放行规则，勿删
-@@||zhuanzhuan.com^$important
+! Title: shiyi 补充集（GOODBYEADS 补充规则）
+! Homepage: https://github.com/liuzq2002/shiyi
+! Description: 由 scripts/sync_shiyi.py 自动生成，请勿手工编辑
+! Updated: 2026-12-13
+! 拦截 1082 条 / 放行 109 条（已剔除与手工规则重复 0 条、误杀保护 1 条）
+!
+! ===================== 拦截规则 =====================
 #针对天猫校园的拦截规则，勿删
 ||tnc*-aliec*.zijieapi.com^$important
 ||aiclk.com^$important
@@ -1103,7 +1107,6 @@
 ||ggtagcache.cmvideo.cn^$important
 #针对腾讯QQ的拦截规则，勿删
 ||compliance.tdos.qq.com^$important
-@@||c.pc.qq.com^$important
 ||tianshu.gtimg.cn^$important
 #针对百度的拦截规则，勿删
 ||s.bdstatic.com^$important
@@ -1124,8 +1127,6 @@
 ||fakeurl.virtual.baidu.com^$important
 ||wejianzhan.com^$important
 ||oschina.net^$important
-@@||sfp.safe.baidu.com^$important
-@@||dlswbr.baidu.com^$important
 #针对腾讯QQ浏览器的拦截规则，勿删
 ||r.release.qq.com^$important
 ||wup.imtt.qq.com^$important
@@ -1143,26 +1144,15 @@
 ||api.e.kuaishou.cn^$important
 ||ad*kwai.com^$important
 ||kskwai.com^$important
-@@||pull.yximgs.com^$important
-@@||s2.kskwai.com^$important
 #酷安残留广告拦截，勿删
 ||anythinktech.com^$important
 ||birdgesdk.com^$important
-@@||tpns.tencent.com^$important
-@@||cnlogs.umeng.com^$important
-@@||resolve.umeng.com^$important
-@@||cnlogs.umengcloud.com^$important
-@@||errnewlog.umeng.com^$important
-@@||auni.telecome.cn^$important
-@@||auni.unioncom.cc^$important
-@@||shuzilm.cn^$important
 #############################
 ||topdalao.lanzoui.com^$important
 ||z23r562938.iask.in^$important
 ||zzhc.vnet.cn^$important
 ||sentry.io^$important
 ||api.umengcn.org^$important
-@@||iyfbodn.com^$important
 ||update.googleapis.com^$important
 ||browser.sentry-cdn.com^$important
 ||advertising.amazon.com^$important
@@ -1190,8 +1180,6 @@
 ||networkbench.com^$important
 ||log.*^$important
 ||tingyun.com^$important
-#针对小米云备份的放行规则，勿删
-@@||a0.app.xiaomi.com^$important
 #拦截百度网盘的广告，勿删
 ||staticsns.cdn.bcebos.com^$important
 ||dss0.bdstatic.com^$important
@@ -1200,7 +1188,6 @@
 ||365dmp.com^$important
 ||biliapi.net^$important
 ||biliapi.com^$important
-@@||grpc.biliapi.net^$important
 #针对小爱音箱的拦截规则，勿删
 ||info.mina.xiaoaisound.com^$important
 #拦截木马网站跳转，防劫持
@@ -1781,7 +1768,7 @@
 ||106.38.236.63^$important
 ||106.3.18.4^$important
 #拦截HTTPDNS相关域名链接
-||hdns.ksyun.com$important
+||hdns.ksyun.com^$important
 ||apidns.kwd.inkuai.com^$important
 ||*httpdns.*^$important
 ||dns*.weixin.qq.*^$important
@@ -1792,7 +1779,6 @@
 ||dns.qiyipic.iqiyi.com^$important
 ||dns.weibo.cn^$important
 ||dns.jd.com^$important
-||dns.m.sm.cn^$important
 ||catdot.dianping.com^$important
 ||dot.api.idmzj.com^$important
 ||doh.iqiyi.com^$important
@@ -1832,23 +1818,18 @@
 ||pages-fast.m.taobao.com^$important
 ||pages.goofish.com^$important
 ||lp.pinduoduo.com^$important
-||i.meituan.com^$important
 ||conf-darwin.xycdn.com^$important
-@@||api.look.163.com^$important
-@@||dun.163.com^$important
 ||sd-gl.xycdn.com^$important
 ||sdk*xyajs.data.kuiniuca.com^$important
 ||nstool.laiqukankan.com^$important
 ||qiezibenpao.com^$important
-#百度输入法放行规则
-@@||mime.baidu.com^$important
 #针对字节跳动系列广告的拦截规则
 ||rup4a04-c02.tos-cn-hongkong.bytepluses.com^$important
 ||crashlytics.com^$important
 ||ads*-normal-hl.zijieapi.com^$important
-||log*-applog-hl.fqnovel.com^important
-||rtlog*-applog-hl.fqnovel.com^important
-||p*-ad-sign.byteimg.com^important
+||log*-applog-hl.fqnovel.com^$important
+||rtlog*-applog-hl.fqnovel.com^$important
+||p*-ad-sign.byteimg.com^$important
 ||abtest*-misc-*.zijieapi.com^$important
 ||gecko5-lq.zijieapi.com^$important
 ||zlink.toutiao.com^$important
@@ -1903,10 +1884,9 @@
 ||ugsdk.cn^$important
 ||track.ranfenghd.com^$important
 ||tnc*-alisc*.zijieapi.com^$important
-@@||saveu5-normal-lq.zijieapi.com^$important
-@@||ecombdimg.com^$important
-#屏蔽国家反诈中心及其相关域名
+#屏蔽国家反诈中心及其相关域名的拦截规则
 ||g*fzpt.cn^$important
+#针对小红书的广告拦截规则
 #针对微博客户端广告拦截
 ||forecast.sina.cn^$important
 ||down.apps.sina.cn^$important
@@ -1924,10 +1904,6 @@
 ||logan.sankuai.com^$important
 ||appsflyersdk.com^$important
 ||alita.waimai.meituan.com^$important
-@@||mrn.meituan.net^$important
-@@||i.meituan.com^$important
-#针对小米相册AI编辑的放行规则
-@@||mcc.inf.miui.com^$important
 #针对动漫之家的拦截规则
 ||mobrtb.com^$important
 ||domob.cn^$important
@@ -1946,8 +1922,6 @@
 ||news.app.autohome.com.cn^$important
 ||guanceyun.autohome.com.cn^$important
 ||leads.*^$important
-#针对腾讯微信相关域名的放行规则
-@@||apd-pcdnwxlogin.teg.tencent-cloud.net^$important
 #针对两步路户外助手广告拦截
 ||shop45920354.m.youzan.com^$important
 ||ad.*^$important
@@ -1958,11 +1932,11 @@
 ||sogaha.cn^$important
 ||atrace.chelaile.net.cn^$important
 ||cdn.smartimg.chelaile.net.cn^$important
-#针对部分小众广告联盟的规则
+#针对部分小众广告联盟的拦截规则
+||adn.tapapis.cn^$important
 ||lf*-data.volccdn.com^$important
 ||irs03.com^$important
 ||lighthouseapi3.dmall.com^$important
-||adn.tapapis.cn^$important
 ||yourongsj.com^$important
 ||halomobi.com^$important
 ||uodoo.com^$important
@@ -2031,8 +2005,6 @@
 ||jr-ad.ctrip.com^$important
 ||rtawin.daikuan.360.cn^$important
 ||at.pinduoduo.com^$important
-#针对什么值得买的拦截规则
-@@||static.fengkongcloud.com^$important
 ||analytics-api-*.smzdm.com^$important
 ||bc-ad-vod.zdmimg.com^$important
 ||aaid.uyunad.com^$important
@@ -2040,9 +2012,6 @@
 #针对北美省钱快报的广告拦截规则
 ||app.adjust.io^$important
 ||api2.dealmoon.cn^$important
-#针对饿了么APP的放行规则
-@@||ipassport.ele.me^$important
-@@||fin-ingress-ele.aliyuncs.com^$important
 #针对WiFi万能钥匙的广告拦截规则
 ||wkanx.com^$important
 ||track-*.y5kfpt.com^$important
@@ -2068,14 +2037,6 @@
 #针对木鸟民宿的广告拦截规则
 ||applog-*.*^$important
 ||api-share.mob.com^$important
-#针对安卓AppleMusic的放行规则
-@@||itunes.apple.com^$important
-@@||xp.apple.com^$important
-@@||music.apple.com^$important
-#针对交易猫APP的放行规则
-@@||jiaoyimao.com^$important
-#针对搜狗输入法的放行规则
-@@||shouji.sogou.com^$important
 #针对小蚕惠生活的拦截规则
 ||buryingapi.xiaocantech.com^$important
 #针对虎扑App的广告拦截规则
@@ -2097,8 +2058,6 @@
 ||api-flow.flyme.cn^$important
 #针对翼支付的广告拦截规则
 ||mdc.bestpay.com.cn^$important
-#针对小米互联互通的放行规则
-@@||hpplay.cn^$important
 #针对哔咔漫画的广告拦截规则
 ||adult-movie.bidobido.xyz^$important
 #针对新浪财经的广告拦截规则
@@ -2121,10 +2080,6 @@
 ||rtbapi.douyucdn.cn^$important
 #拦截小米智能服务系统级广告
 ||metok.sys.miui.com^$important
-#针对网易游戏的放行规则
-@@||toblog.ctobsnssdk.com^$important
-#针对消息推送的放行规则
-@@||*push.*^$important
 #针对AGE动漫的广告拦截规则
 ||cdn-*.g52j7.com^$important
 ||bdxiguaimg.com^$important
@@ -2169,12 +2124,6 @@
 ||v.smtcdns.com^$important
 ||somamobi.com^$important
 ||ndcpp.com^$important
-#针对今日头条的放行规则
-@@||article.zlink.toutiao.com^$important
-#针对悦通行的放行规则
-@@||v.110route.cn^$important
-#针对腾讯地图的放行规则
-@@||snowflake.qq.com^$important
 #针对中国电信的广告拦截规则
 ||appupdate.189.cn^$important
 ||appupdates.189.cn^$important
@@ -2182,13 +2131,6 @@
 #针对驾校一点通的广告拦截规则
 ||richmanrank.ksedt.com^$important
 ||resauth.kuwo.cn^$important
-#针对微信游戏小程序的误杀放行
-@@||game.weixin.qq.com^$important
-@@||szlong.weixin.qq.com^$important
-#针对澎湃更新微信小程序的误杀放行
-@@||fc.kejiweixun.com^$important
-#针对伯友茶记微信小程序的放行规则
-@@||cstore.koubei.com^$important
 #针对禁漫漫画的广告拦截规则
 ||aplsof2fd.*.com^$important
 ||xyftidkux8i2ab.ddcu8sdjmnbhh.dafga*.com^$important
@@ -2205,9 +2147,6 @@
 ||sharkcloud.app^$important
 ||789free.fun^$important
 ||iqq*.work^$important
-#针对腾讯软件更新下载的放行规则
-@@||imtt.dd.qq.com^$important
-@@||down-update.qq.com^$important
 #针对书旗小说的广告拦截规则
 ||adnetstatic.*^$important
 ||sdk-log.partner.sm.cn^$important
@@ -2215,14 +2154,144 @@
 ||ssp.vivo.com.cn^$important
 ||ssp-sdk-config.uc.cn^$important
 ||partner.uc.cn^$important
+#针对度小满/有钱花的广告拦截规则
+||plusjrmallstatic.cdn.bcebos.com^$important
+#针对萤石云视频的广告拦截规则
+||ad-material.*.com^$important
+||appdownload.ys7.com^$important
+#针对快手短视频的广告拦截规则
+||xxpkg.com^$important
+||comfylink.com^$important
+||djvod.ndcimgs.com^$important
+#针对午夜AV的广告拦截规则
+||s1-a1.global-cdn.me^$important
+||pptstatic.wyav.tv^$important
+#针对彩虹多多App的广告拦截规则
+||yunxish.com^$important
+||adxvip.com^$important
+#针对百词斩App的广告拦截规则
+||advertise.bczeducation.*^$important
+#针对努比亚游戏中心广告拦截规则
+||cdn*-ads.redmagic.com^$important
+#针对淘宝App开屏的广告拦截规则
+||midea-file.oss-cn-hangzhou.aliyuncs.com^$important
+||alibaba-cn-pvg-00001.oss-enet.aliyuncs.com^$important
+#针对掌上莲峰开屏的广告拦截规则
+||dcloud.net.cn^$important
+#拦截小米云控监控后门域名
+||flash.sec.miui.com^$important
+||api.sec.miui.com^$important
+||virus-engine.sec.miui.com^$important
+||detection-aigc.engine.miui.com^$important
+||fraud-detection.engine.miui.com^$important
+||dm.wo.com.cn^$important
+||eps.caict.ac.cn^$important
+||gateway-papa.cloud.weizhi.com^$important
+||srv.sec.miui.com^$important
+||pn-tracking-bak.onetrack.mi.com^$important
+||framework.sec.miui.com^$important
+||data.pt.xiaomi.com^$important
+||find.api.micloud.xiaomi.net^$important
+||miui-xiaomishop.retail.xiaomi.com^$important
+||nptapi.mioffice.cn^$important
+#拦截OPPO云控监控后门域名
+||data.sms.heytapmobi.com^$important
+||muc.heytap.com^$important
+||open.oppomobile.com^$important
+||breeno.apps.coloros.com^$important
+||fxltsbl.com^$important
+||tydevice.com^$important
+#针对下厨房App的广告拦截规则
+||adtrack.qianwen.com^$important
+||clickc.admaster.com.cn^$important
+||union.eff.qq.com^$important
+||com.qq.e.com^$important
+||bcom.qq.e.com^$important
+||zt.gifshow.com^$important
+||w2.gskwai.com^$important
+||tencent-ssp.66mobi.com^$important
+||adn-plus.com.cn^$important
+||com.bytedance.sdk.com^$important
+||ugapi.alipay.com^$important
+#针对神马搜索的广告拦截规则
+||dns.m.sm.cn^$important
+
+! ===================== 放行规则 =====================
+#针对转转App的放行规则，勿删
+@@||zhuanzhuan.com^$important
+@@||c.pc.qq.com^$important
+@@||sfp.safe.baidu.com^$important
+@@||dlswbr.baidu.com^$important
+@@||pull.yximgs.com^$important
+@@||s2.kskwai.com^$important
+@@||tpns.tencent.com^$important
+@@||cnlogs.umeng.com^$important
+@@||resolve.umeng.com^$important
+@@||cnlogs.umengcloud.com^$important
+@@||errnewlog.umeng.com^$important
+@@||auni.telecome.cn^$important
+@@||auni.unioncom.cc^$important
+@@||shuzilm.cn^$important
+@@||iyfbodn.com^$important
+#针对小米云备份的放行规则，勿删
+@@||a0.app.xiaomi.com^$important
+@@||grpc.biliapi.net^$important
+@@||api.look.163.com^$important
+@@||dun.163.com^$important
+#百度输入法放行规则
+@@||mime.baidu.com^$important
+@@||saveu5-normal-lq.zijieapi.com^$important
+@@||ecombdimg.com^$important
+@@||mrn.meituan.net^$important
+@@||i.meituan.com^$important
+#针对小米相册AI编辑的放行规则
+@@||mcc.inf.miui.com^$important
+#针对什么值得买的放行规则
+@@||static.fengkongcloud.com^$important
+#针对饿了么APP的放行规则
+@@||ipassport.ele.me^$important
+@@||fin-ingress-ele.aliyuncs.com^$important
+#针对安卓AppleMusic的放行规则
+@@||itunes.apple.com^$important
+@@||xp.apple.com^$important
+@@||music.apple.com^$important
+#针对交易猫APP的放行规则
+@@||jiaoyimao.com^$important
+@@||ws-keyboard.shouji.sogou.com^$important
+@@||img.shouji.sogou.com^$important
+@@||aiinput.shouji.sogou.com^$important
+@@||input.shouji.sogou.com^$important
+@@||api.shouji.sogou.com^$important
+@@||srv.android.shouji.sogou.com^$important
+@@||shouji.sogou.com^$important
+#针对小米互联互通的放行规则
+@@||hpplay.cn^$important
+#针对网易游戏的放行规则
+@@||toblog.ctobsnssdk.com^$important
+#针对消息推送的放行规则
+@@||*push.*^$important
+#针对今日头条的放行规则
+@@||article.zlink.toutiao.com^$important
+#针对悦通行的放行规则
+@@||v.110route.cn^$important
+#针对腾讯地图的放行规则
+@@||snowflake.qq.com^$important
+#针对微信游戏小程序的误杀放行
+@@||game.weixin.qq.com^$important
+@@||szlong.weixin.qq.com^$important
+#针对澎湃更新微信小程序的误杀放行
+@@||fc.kejiweixun.com^$important
+#针对伯友茶记微信小程序的放行规则
+@@||cstore.koubei.com^$important
+#针对腾讯软件更新下载的放行规则
+@@||imtt.dd.qq.com^$important
+@@||down-update.qq.com^$important
 #针对豆包APP的误杀放行规则
 @@||log.snssdk.com^$important
 @@||tnc3-alisc1.snssdk.com^$important
 @@||content-open.douyin.com^$important
 #针对KiMiAPP的误杀放行规则
 @@||prod-chat-kimi.tos-cn-beijing.volces.com^$important
-#针对度小满/有钱花的广告拦截规则
-||plusjrmallstatic.cdn.bcebos.com^$important
 #针对UC/夸克网盘的误杀放行规则
 @@||quark.*^$important
 @@||download.uc.cn^$important
@@ -2252,9 +2321,6 @@
 @@||ac.opapp.cn^$important
 #针对徐小包奶茶小程序误杀放行规则
 @@||acs-m.koubei.com^$important
-#针对萤石云视频的广告拦截规则
-||ad-material.*.com^$important
-||appdownload.ys7.com^$important
 #针对123网盘App跳转误杀放行规则
 @@||c.umsns.com^$important
 #针对佛涛命理大师的误杀放行规则
@@ -2270,32 +2336,16 @@
 #针对抖音人脸验证误杀放行规则
 @@||i.snssdk.com^$important
 @@||dig.bdurl.net^$important
-#针对快手短视频的广告拦截规则
-||xxpkg.com^$important
-||comfylink.com^$important
-||djvod.ndcimgs.com^$important
 #针对王者荣耀活动误杀放行规则
 @@||img.ssl.msdk.qq.com^$important
-#针对午夜AV的广告拦截规则
-||s1-a1.global-cdn.me^$important
-||pptstatic.wyav.tv^$important
-#针对彩虹多多App的广告拦截规则
-||yunxish.com^$important
-||adxvip.com^$important
 #针对闲鱼App的误杀放行规则
 @@||px.ucweb.com^$important
-#针对百词斩App的广告拦截规则
-||advertise.bczeducation.*^$important
-#针对努比亚游戏中心广告拦截规则
-||cdn*-ads.redmagic.com^$important
 #针对滴滴出行车主服务误杀放行规则
 @@||adtrack.xiaojukeji.com^$important
 #针对小米移动的误杀放行规则
 @@||apm-rum.inf.miui.com^$important
-#针对搜狗输入法的误杀放行规则
-@@||input.shouji.sogou.com^$important
 #针对手心输入法的误杀放行规则
-@@shouji.360.cn^$important
+@@||shouji.360.cn^$important
 #针对淘宝联盟App的误杀放行规则
 @@||audid-api.taobao.com^$important
 #淘宝闪购e起赚小程序误杀放行规则
@@ -2306,11 +2356,6 @@
 @@||zsusw.zs.gdgov.cn^$important
 #针对中国电信的误杀放行规则
 @@||mapi.bestpay.com.cn^$important
-#针对淘宝App开屏的广告拦截规则
-||midea-file.oss-cn-hangzhou.aliyuncs.com^$important
-||alibaba-cn-pvg-00001.oss-enet.aliyuncs.com^$important
-#针对掌上莲峰开屏的广告拦截规则
-||dcloud.net.cn^$important
 #针对三国志战略版的误杀放行规则
 @@||lingxigames.com^$important
 @@||aligames.com^$important
@@ -2320,120 +2365,83 @@
 @@||moonton.cn^$important
 @@||moontonapp.com^$important
 @@||youngjoygame.com^$important
-@@||tapapis.cn^$important
+@@||tapapis.cn^$important,denyallow=adn.tapapis.cn
 @@||log.dailygn.com^$important
-@@||api.installer.xiaomi.com^$important
 #小米部分系统应用的误杀放行规则
+@@||api.installer.xiaomi.com^$important
 @@||tracking.miui.com^$important
 @@||logupdate.avlyun.sec.miui.com^$important
+#针对神马搜索的误杀放行规则
+@@||m.sm.cn^$important,denyallow=dns.m.sm.cn
+#
+@@||cloud.nikke-kr.com^$important
+
+
+
+
+#针对美团/美团外卖广告拦截规则
+||i.meituan.com^$important
+
+#针对腾讯微信相关域名的放行规则
+@@||apd-pcdnwxlogin.teg.tencent-cloud.net^$important
+
 #针对中国移动cdn误杀放行
 @@||mca.cmpay.com^$important
 @@||www.cmpay.com^$important
+
 #针对美团图片误杀放行
 @@||img.meituan.com^$important
+
 #淘宝验证码放行
 @@||bixi.alicdn.com^$important
+
 #高德地图登录误杀放行
 @@||adashx.ut.amap.com^$important
-#针对神马搜索的误杀放行规则
-@@||m.sm.cn^$important
-#拦截小米监控后门域名
-||fraud-detection.engine.miui.com^$important
-||flash.sec.miui.com^$important
-||dm.wo.com.cn^$important
-||api.sec.miui.com^$important
-||virus-engine.sec.miui.com^$important
-||detection-aigc.engine.miui.com^$important
-||eps.caict.ac.cn^$important
-||gateway-papa.cloud.weizhi.com^$important
-||srv.sec.miui.com^$important
-||pn-tracking-bak.onetrack.mi.com^$important
-||framework.sec.miui.com^$important
 
-
-! 腾讯视频
-||hcdn.video.qq.com^
-||pcdn.video.qq.com^
-||vodlive.qq.com^
-||iwan-s.video.qq.com^
-||tpstelemetry.tencent.com^
-||p2p.qq.com^
-! 爱奇艺
-||hcdn.qiyi.com^
-||pdata.video.qiyi.com^
-||cachecdn.v.iqiyi.com^
-||meta-cdn.video.iq.com^
-||data6.video.iqiyi.com^
-! 优酷/土豆
-||atm.youku.com^
-||fvid.atm.youku.com^
-||html.atm.youku.com^
-||valb.atm.youku.com^
-||valf.atm.youku.com^
-||static.atm.youku.com^
-||valc.atm.youku.com^
-! 哔哩哔哩
-||mcdn.bilivideo.com^
+! PCDN 拦截规则（AdGuard Home）喵
+! 域名及其子域名：合并现有域名列表与 DOMAIN-SUFFIX 规则喵
+||bsccdn.net^
+||bvmlt.top^
+||cdnnodedns.cn^
+||gjfzpt.cn^
+||kuiniuca.com^
 ||mcdn.bilivideo.cn^
-||bvc.bilivideo.com^
-! 字节/西瓜/抖音 (去重后保留核心)
-||pull-rtmp-l11.ixigua.com^
-||push-rtmp-l1.ixigua.com^
-||pull-hs-f5-hot.flive.douyincdn.com^
-||flive.douyincdn.com^
-||p2p-v.byteoversea.com^
-||*volcvideo*^
-||*lf3-p2p*^
-||*p2p-snssdk*^
-! 斗鱼/虎牙/芒果
-||p2p.douyucdn.cn^
-||douyucdn.cn^
+||mountaintoys.cn^
+||nexusedgeio.com^
+||onethingpcs.com^
+||p2cdn.com^
+||p2p-ali.douyucdn.cn^
 ||p2p.huya.com^
-! ---------- [4. 音乐与下载抑制] ----------
-||trackercdn.kugou.com^
-||mobiletrackercdn.kugou.com^
-||d.kugou.com^
-||sf.163.com^
-||isure6.stream.qqmusic.qq.com^
-||p-cdn.com^
-||pscdn.co^
-||p.scdn.co^
-! ---------- [5. 协议、日志与 STUN (PCDN 命门)] ----------
-||*p2pupdate*^
-||*p2pupgrade*^
-||*p2perrorlog*^
-||*p2plog*^
-||*p2p-log*^
-||*p2pchunk*^
-||*p2plive*^
-||*cdnnodedns*^
-||*mcdn*gslb*^
-||*p2p*gslb*^
-||*stun.*^
-! ---------- [6. 广告拦截与追踪] ----------
-! DoubleClick 广告素材 CDN (YouTube 等站点中插广告)
-||static.doubleclick.net^
-! 爱奇艺 TV 广告上报
-! 网页广告与追踪
-||gdt.qq.com^
-||cm.l.qq.com^
+||p2p.qq.com^
+||p2pchunk-hw.douyucdn.cn^
+||p2pchunk-ws.douyucdn.cn^
+||p2perrorlog.douyucdn.cn^
+||p2plive-ws.douyucdn.cn^
+||p2plog.douyucdn.cn^
+||p2ptun.qq.com^
+||p2pvod-ws.douyucdn.cn^
+||ppio.cloud^
+||stun.douyucdn.cn^
+||stun1.douyucdn.cn^
+||tianwenca.com^
+||yfcdn.net^
+||yfcloud.com^
+||yfp2p.net^
 
-! ---------- [7.网友的最新补充] ----------
-||*.kwaicdn.*
-||cdndns.kwd.inkuai.com
-||*.ecukwai.com
-||p5*.*kwai.com
-||p2p*.xxpkg.com
-||*.xyydedge.*
-||*.oppass.*
-||*.wxlivecdn.*
-||*.willcdn.*
-||*.xxpkg.*
-||*.ksapisrv.*
-||*.kwimgs.*
-||*.hongboluo.*
-||*.qjsalia.*
-||*.ndcimgs.*
-||*.xyydnode.*
-! 抖音pcdn
-||*.smtcdns.*
+! 精确域名：已被后缀或通配符规则覆盖的 DOMAIN 条目不再重复喵
+|7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe|
+|livewebbs2pcdn.msstatic.com|
+|qn-cdnfile1pcdn.msstatic.com|
+
+! 域名关键词：保留任意位置子串匹配语义喵
+/-p2p\.pull\.yximgs\.com/
+/-p2p-v2\.pull\.yximgs\.com/
+
+! 域名通配符：匹配完整域名，不额外扩展为后缀匹配喵
+|p2p*.qq.com|
+|p2p-*.douyucdn.cn|
+|p2pchunk-*.douyucdn.cn|
+|dyp2p-*.douyucdn.cn|
+|p2plive-*.douyucdn.cn|
+|stun*.douyucdn.cn|
+|upos-sz-302*.bilivideo.com|

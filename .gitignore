@@ -1,5 +1,8 @@
-# 上游下载的临时文件
+# 上游下载的临时文件（含 shiyi 缓存）
 upstream/*.txt
+
+# 同步报告（属于生成物）
+output/shiyi-report.txt
 
 # Python
 __pycache__/

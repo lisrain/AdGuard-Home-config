@@ -7,6 +7,7 @@ AdGuard Home 过滤规则合并脚本
 import json
 import os
 import platform
+import re
 import subprocess
 import sys
 import urllib.request
@@ -33,20 +34,17 @@ AWAVENUE_FILE = "AWAvenue-Ads-Rule.txt"
 
 
 def download_file(url: str, output_path: Path) -> bool:
-    """下载文件 - Windows用PowerShell，Linux用urllib"""
+    """下载文件 - 统一用 urllib，失败时保留已有缓存。"""
     try:
-        if platform.system() == "Windows":
-            ps_cmd = f'Invoke-WebRequest -Uri "{url}" -OutFile "{output_path}" -UseBasicParsing'
-            subprocess.run(
-                ["powershell", "-Command", ps_cmd],
-                check=True,
-                capture_output=True,
-            )
-        else:
-            urllib.request.urlretrieve(url, str(output_path))
+        req = urllib.request.Request(url, headers={"User-Agent": "adguard-home-config-merge"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            output_path.write_bytes(resp.read())
         return True
     except Exception as e:
-        print(f"  下载失败: {url}")
+        if output_path.exists():
+            print(f"  下载失败，沿用已有缓存: {url}")
+        else:
+            print(f"  下载失败: {url}")
         print(f"  错误: {e}")
         return False
 
@@ -70,7 +68,29 @@ def extract_domain(line: str) -> str:
         domain = line[2:line.index("^")].lower()
         return domain
 
+    # 兼容漏写 ^ 的写法: ||domain.com$important / ||domain.com^important
+    m = re.match(r"^\|\|([^/^$*]+)(?:\$important|\^important)$", line)
+    if m:
+        return m.group(1).lower()
+
     return None
+
+
+PRIORITY_PREFIX = "@@PRIORITY@@"
+
+
+def rule_strength(line: str) -> int:
+    """规则强度：带 $important 的优先，其次带 denyallow 的放行规则，
+    最后是手工规则来源（custom）优先于上游与 shiyi 补充集。
+
+    上游 AWAvenue 不含 $important，若单纯"保留第一条"，custom 里
+    带 $important 的规则会被降级，因此去重时按强度择优。
+    """
+    return (
+        4 if line.startswith(PRIORITY_PREFIX) else 0
+    ) + (
+        2 if "$important" in line or "^important" in line else 0
+    ) + (1 if "denyallow=" in line else 0)
 
 
 def fetch_recently_removed_domains() -> set:
@@ -123,8 +143,12 @@ def fetch_recently_removed_domains() -> set:
         return set()
 
 
-def filter_removed_domains(input_path: Path, output_path: Path, excluded_domains: set) -> int:
-    """从合并结果中排除 AWAvenue 最新移除的域名"""
+def filter_removed_domains(input_path: Path, output_path: Path, excluded_domains: set,
+                           protected_domains: set = frozenset()) -> int:
+    """从合并结果中排除 AWAvenue 最新移除的域名。
+
+    custom 目录下手工维护的域名不受影响，否则人工放行/拦截会被上游误删。
+    """
     lines = input_path.read_text(encoding="utf-8").splitlines()
     filtered = []
     log_lines = []
@@ -132,7 +156,7 @@ def filter_removed_domains(input_path: Path, output_path: Path, excluded_domains
 
     for line in lines:
         domain = extract_domain(line)
-        if domain and domain in excluded_domains:
+        if domain and domain in excluded_domains and domain not in protected_domains:
             log_lines.append(f"[EXCLUDED] {line.strip()}")
             log_lines.append(f"  -> removed from AWAvenue in latest commit")
             removed_count += 1
@@ -152,17 +176,23 @@ def filter_removed_domains(input_path: Path, output_path: Path, excluded_domains
     return removed_count
 
 
-def merge_and_dedup(files: list, output_path: Path) -> tuple:
-    """合并并去重（兼容 hosts 和 adblock 语法，放行规则不去重）"""
+def merge_and_dedup(files: list, output_path: Path, priority_files: set = frozenset()) -> tuple:
+    """合并并去重（兼容 hosts 和 adblock 语法，放行规则不去重）
+
+    priority_files 中的规则来源（custom 手工规则）在同强度写法时优先胜出，
+    保证手工规则不会被 shiyi 或上游覆盖。
+    """
     all_lines = []
     for i, f in enumerate(files):
         content = f.read_text(encoding="utf-8")
-        all_lines.extend(content.splitlines())
+        prefix = "@@PRIORITY@@" if f in priority_files else ""
+        for line in content.splitlines():
+            all_lines.append(prefix + line if prefix and line.strip() else line)
         if i < len(files) - 1:
             all_lines.extend([""] * 4)
 
     # 去重：基于域名去重，空行和放行规则保留
-    seen_domains = {}
+    seen = {}          # domain -> (位置, 规则)
     deduped = []
     log_lines = []
 
@@ -171,17 +201,29 @@ def merge_and_dedup(files: list, output_path: Path) -> tuple:
             deduped.append(line)
             continue
 
-        domain = extract_domain(line)
-        if domain:
-            if domain not in seen_domains:
-                seen_domains[domain] = line
-                deduped.append(line)
-            else:
-                first = seen_domains[domain]
-                log_lines.append(f"[SKIP] {line}")
-                log_lines.append(f"  -> same as: {first}")
+        # 剥离来源标记后再做语法判断与输出
+        stripped = line[len(PRIORITY_PREFIX):] if line.startswith(PRIORITY_PREFIX) else line
+        domain = extract_domain(stripped)
+
+        if not domain:
+            deduped.append(stripped)
+            continue
+
+        if domain not in seen:
+            seen[domain] = (len(deduped), stripped, line)
+            deduped.append(stripped)
+            continue
+
+        pos, first, first_raw = seen[domain]
+        # 同域时保留更强的写法（手工来源 > $important > $denyallow）
+        if rule_strength(line) > rule_strength(first_raw):
+            deduped[pos] = stripped
+            seen[domain] = (pos, stripped, line)
+            log_lines.append(f"[REPLACE] {first}")
+            log_lines.append(f"  -> stronger: {stripped}")
         else:
-            deduped.append(line)
+            log_lines.append(f"[SKIP] {stripped}")
+            log_lines.append(f"  -> same as: {first}")
 
     output_path.write_text("\n".join(deduped), encoding="utf-8")
 
@@ -219,16 +261,29 @@ def main():
         if name in files:
             merge_files.append(files[name])
 
-    # Add custom rules
+    # shiyi 补充集（由 sync_shiyi.py 生成，不入库）
+    shiyi_path = UPSTREAM_DIR / "shiyi.txt"
+    if shiyi_path.exists():
+        merge_files.append(shiyi_path)
+        print(f"  + shiyi.txt")
+    else:
+        print("  ! upstream/shiyi.txt 不存在，先运行 scripts/sync_shiyi.py")
+
+    # 手工规则放最后：同域去重时按强度择优，同强度保留先出现的，
+    # 因此 custom 规则需要在 shiyi 之后仍能胜出 —— 由 rule_strength 保证。
+    custom_files = []
     custom_dir = PROJECT_DIR / "custom"
     if custom_dir.exists():
         for f in sorted(custom_dir.glob("*.txt")):
             merge_files.append(f)
+            custom_files.append(f)
 
     if merge_files:
         deduped_output = OUTPUT_DIR / "filters.txt"
 
-        total, unique, skipped = merge_and_dedup(merge_files, deduped_output)
+        total, unique, skipped = merge_and_dedup(
+            merge_files, deduped_output, priority_files=set(custom_files)
+        )
 
         print(f"  Total: {total}")
         print(f"  Unique: {unique}")
@@ -237,8 +292,18 @@ def main():
         print("\n=== Checking AWAvenue removed domains ===")
         removed_domains = fetch_recently_removed_domains()
         if removed_domains:
+            # custom 手工维护的域名豁免，避免上游删除连带误伤自己的规则
+            protected = set()
+            for f in custom_files:
+                for line in f.read_text(encoding="utf-8").splitlines():
+                    d = extract_domain(line)
+                    if d:
+                        protected.add(d)
             print(f"  Found {len(removed_domains)} removed domains in latest commit")
-            excluded_count = filter_removed_domains(deduped_output, deduped_output, removed_domains)
+            print(f"  Protected {len(protected)} custom domains")
+            excluded_count = filter_removed_domains(
+                deduped_output, deduped_output, removed_domains, protected
+            )
             print(f"  Excluded {excluded_count} domains from output")
         else:
             print("  No removed domains detected (or API unavailable)")

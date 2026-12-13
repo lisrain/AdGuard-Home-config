@@ -4,51 +4,75 @@
   -> same as: ||adsmoloco.com^
 [SKIP] ||unityads.unity3d.com^
   -> same as: ||unityads.unity3d.com^
-[SKIP] ||ubixioe.com^$important
-  -> same as: ||ubixioe.com^
-[SKIP] ||adintl.cn^$important
-  -> same as: ||adintl.cn^
-[SKIP] ||adashx.m.taobao.com^$important
-  -> same as: ||adashx.m.taobao.com^
-[SKIP] ||ggx01.miguvideo.com^$important
-  -> same as: ||ggx01.miguvideo.com^
-[SKIP] ||log-sdk.ksapisrv.com^$important
-  -> same as: ||log-sdk.ksapisrv.com^
-[SKIP] ||open.kuaishouzt.com^$important
-  -> same as: ||open.kuaishouzt.com^
-[SKIP] ||frontend-perf-service.e.kuaishou.com^$important
-  -> same as: ||frontend-perf-service.e.kuaishou.com^
-[SKIP] ||sdkapp.uve.weibo.com^$important
-  -> same as: ||sdkapp.uve.weibo.com^
-[SKIP] ||bootpreload.uve.weibo.com^$important
-  -> same as: ||bootpreload.uve.weibo.com^
-[SKIP] ||adimg.uve.weibo.com^$important
-  -> same as: ||adimg.uve.weibo.com^
-[SKIP] ||data-sdk-uuid-log.d.meituan.net^$important
-  -> same as: ||data-sdk-uuid-log.d.meituan.net^
-[SKIP] ||api.ssp.xcultur.com^$important
-  -> same as: ||api.ssp.xcultur.com^
-[SKIP] ||admobile.top^$important
-  -> same as: ||admobile.top^
-[SKIP] ||zhangyuyidong.cn^$important
-  -> same as: ||zhangyuyidong.cn^
-[SKIP] ||medproad.com^$important
-  -> same as: ||medproad.com^
-[SKIP] ||vlion.cn^$important
-  -> same as: ||vlion.cn^
-[SKIP] ||adashxgc.ut.taobao.com^$important
-  -> same as: ||adashxgc.ut.taobao.com^
-[SKIP] ||promotion-partner.kuaishou.com^$important
-  -> same as: ||promotion-partner.kuaishou.com^
-[SKIP] ||adash-emas.cn-hangzhou.aliyuncs.com^$important
-  -> same as: ||adash-emas.cn-hangzhou.aliyuncs.com^
-[SKIP] ||yfanads.com^$important
-  -> same as: ||yfanads.com^
-[SKIP] ||yumao.puata.info^$important
-  -> same as: ||yumao.puata.info^
-[SKIP] ||tpa-hcdn.iqiyi.com^
-  -> same as: ||tpa-hcdn.iqiyi.com^
-[SKIP] ||stun.hitv.com^
-  -> same as: ||stun.hitv.com^
-[SKIP] ||t7z.cupid.ptqy.gitv.tv^$important
-  -> same as: ||t7z.cupid.ptqy.gitv.tv^
+[REPLACE] ||ubixioe.com^
+  -> stronger: ||ubixioe.com^$important
+[REPLACE] ||adintl.cn^
+  -> stronger: ||adintl.cn^$important
+[REPLACE] ||adashx.m.taobao.com^
+  -> stronger: ||adashx.m.taobao.com^$important
+[REPLACE] ||ggx01.miguvideo.com^
+  -> stronger: ||ggx01.miguvideo.com^$important
+[REPLACE] ||log-sdk.ksapisrv.com^
+  -> stronger: ||log-sdk.ksapisrv.com^$important
+[REPLACE] ||open.kuaishouzt.com^
+  -> stronger: ||open.kuaishouzt.com^$important
+[REPLACE] ||frontend-perf-service.e.kuaishou.com^
+  -> stronger: ||frontend-perf-service.e.kuaishou.com^$important
+[REPLACE] ||ads-vp5.xhscdn.com^
+  -> stronger: ||ads-vp5.xhscdn.com^$important
+[REPLACE] ||sdkapp.uve.weibo.com^
+  -> stronger: ||sdkapp.uve.weibo.com^$important
+[REPLACE] ||bootpreload.uve.weibo.com^
+  -> stronger: ||bootpreload.uve.weibo.com^$important
+[REPLACE] ||adimg.uve.weibo.com^
+  -> stronger: ||adimg.uve.weibo.com^$important
+[REPLACE] ||data-sdk-uuid-log.d.meituan.net^
+  -> stronger: ||data-sdk-uuid-log.d.meituan.net^$important
+[REPLACE] ||api.ssp.xcultur.com^
+  -> stronger: ||api.ssp.xcultur.com^$important
+[REPLACE] ||admobile.top^
+  -> stronger: ||admobile.top^$important
+[REPLACE] ||bid.shanghailingye.cn^
+  -> stronger: ||bid.shanghailingye.cn^$important
+[REPLACE] ||zhangyuyidong.cn^
+  -> stronger: ||zhangyuyidong.cn^$important
+[REPLACE] ||medproad.com^
+  -> stronger: ||medproad.com^$important
+[REPLACE] ||vlion.cn^
+  -> stronger: ||vlion.cn^$important
+[REPLACE] ||adashxgc.ut.taobao.com^
+  -> stronger: ||adashxgc.ut.taobao.com^$important
+[REPLACE] ||promotion-partner.kuaishou.com^
+  -> stronger: ||promotion-partner.kuaishou.com^$important
+[REPLACE] ||adash-emas.cn-hangzhou.aliyuncs.com^
+  -> stronger: ||adash-emas.cn-hangzhou.aliyuncs.com^$important
+[REPLACE] ||yfanads.com^
+  -> stronger: ||yfanads.com^$important
+[REPLACE] ||yumao.puata.info^
+  -> stronger: ||yumao.puata.info^$important
+[REPLACE] ||dyp2p-ali.douyucdn.cn^
+  -> stronger: ||dyp2p-ali.douyucdn.cn^
+[REPLACE] ||dyp2p-hw.douyucdn.cn^
+  -> stronger: ||dyp2p-hw.douyucdn.cn^
+[REPLACE] ||p2pchunk-table.douyucdn.cn^
+  -> stronger: ||p2pchunk-table.douyucdn.cn^
+[REPLACE] ||p2plive-ali.douyucdn.cn^
+  -> stronger: ||p2plive-ali.douyucdn.cn^
+[REPLACE] ||p2pupdate.gamedl.qq.com^
+  -> stronger: ||p2pupdate.gamedl.qq.com^
+[REPLACE] ||p2pupgrade.gamedl.qq.com^
+  -> stronger: ||p2pupgrade.gamedl.qq.com^
+[REPLACE] ||pcdn.yximgs.com^
+  -> stronger: ||pcdn.yximgs.com^
+[REPLACE] ||pkoplink.com^
+  -> stronger: ||pkoplink.com^
+[REPLACE] ||saxysec.com^
+  -> stronger: ||saxysec.com^
+[REPLACE] ||stun.hitv.com^
+  -> stronger: ||stun.hitv.com^
+[REPLACE] ||szbdyd.com^
+  -> stronger: ||szbdyd.com^
+[REPLACE] ||uhabo.com^
+  -> stronger: ||uhabo.com^
+[REPLACE] ||xycdn.com^
+  -> stronger: ||xycdn.com^
