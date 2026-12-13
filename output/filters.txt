@@ -1084,7 +1084,7 @@
 ! Title: shiyi 补充集（GOODBYEADS 补充规则）
 ! Homepage: https://github.com/liuzq2002/shiyi
 ! Description: 由 scripts/sync_shiyi.py 自动生成，请勿手工编辑
-! Updated: 2026-12-14
+! Updated: 2026-12-13
 ! 拦截 1082 条 / 放行 109 条（已剔除与手工规则重复 0 条、误杀保护 1 条）
 !
 ! ===================== 拦截规则 =====================
