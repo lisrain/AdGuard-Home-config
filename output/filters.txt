@@ -2404,7 +2404,7 @@
 @@||adashx.ut.amap.com^$important
 
 #PCDN 边缘节点误杀放行
-@@||edge.mountaintoys.cn^$important
+@@||edge.mountaintoys.cn^
 
 ! PCDN 拦截规则（AdGuard Home）喵
 ! 域名及其子域名：合并现有域名列表与 DOMAIN-SUFFIX 规则喵
