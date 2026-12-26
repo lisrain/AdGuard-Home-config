@@ -2,6 +2,10 @@
   -> same as: ||ad.gameley.com^
 [SKIP] ||adsmoloco.com^
   -> same as: ||adsmoloco.com^
+[SKIP] ||fancyapi.com^
+  -> same as: ||fancyapi.com^
+[SKIP] ||pglstatp-toutiao.com^
+  -> same as: ||pglstatp-toutiao.com^
 [SKIP] ||unityads.unity3d.com^
   -> same as: ||unityads.unity3d.com^
 [REPLACE] ||ubixioe.com^
@@ -50,6 +54,8 @@
   -> stronger: ||yfanads.com^$important
 [REPLACE] ||yumao.puata.info^
   -> stronger: ||yumao.puata.info^$important
+[REPLACE] ||union.eff.qq.com^
+  -> stronger: ||union.eff.qq.com^$important
 [REPLACE] ||dyp2p-ali.douyucdn.cn^
   -> stronger: ||dyp2p-ali.douyucdn.cn^
 [REPLACE] ||dyp2p-hw.douyucdn.cn^
