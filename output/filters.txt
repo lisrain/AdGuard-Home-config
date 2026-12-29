@@ -1,9 +1,9 @@
 !Title: AWAvenue Ads Rule
 !--------------------------------------
-!Total lines: 1000
+!Total lines: 1018
 !Version: 1.8.0-release
-!Update time: 2026-12-26 14:43:02 UTC+8
-!Update content: 新增拦截领页、旺脉、优量汇、Sigmob、泛为等广告SDK请求域名#225，感谢@lidecpu
+!Update time: 2026-12-29 02:52:01 UTC+8
+!Update content: 新增拦截京x、淘x广告监测与隐私上报域名
 
 !Homepage: https://github.com/TG-Twilight/AWAvenue-Ads-Rule
 !License: https://github.com/TG-Twilight/AWAvenue-Ads-Rule/blob/main/LICENSE
@@ -106,7 +106,6 @@
 ||ads.auctions.yahoo.com^
 ||ads.cup.com.cn^
 ||ads.finance.yahoo.com^
-||ads.google.cn^
 ||ads.huan.tv^
 ||ads.huantest.com^
 ||ads.icloseli.cn^
@@ -135,7 +134,6 @@
 ||adse.wsa.ximalaya.com^
 ||adse.ximalaya.com^
 ||adsebs.ximalaya.com^
-||adsense.google.cn^
 ||adserver.unityads.unity3d.com^
 ||adservice.google.com^
 ||adservice.sigmob.cn^
@@ -212,6 +210,7 @@
 ||analysis.yozocloud.cn^
 ||analytics-api.samsunghealthcn.com^
 ||analytics.adjust.cn^
+||analytics.map.qq.com^
 ||analytics.oceanengine.com^
 ||analytics.pinterest.com^
 ||analytics.pointdrive.linkedin.com^
@@ -219,6 +218,7 @@
 ||analytics.rayjump.com^
 ||analytics.s3.amazonaws.com^
 ||analytics.tiktok.com^
+||analytics.us.tiktok.com^
 ||analytics.woozooo.com^
 ||analyticsengine.s3.amazonaws.com^
 ||analyze.lemurbrowser.com^
@@ -281,6 +281,7 @@
 ||bdapi-in-ads.realmemobile.com^
 ||bdapi.ads.oppomobile.com^
 ||bdcdncnc.inter.71edge.com^
+||bdlog.tanx.com^
 ||beacon-api.aliyuncs.com^
 ||beacon.qq.com^
 ||beaconcdn.qq.com^
@@ -290,13 +291,14 @@
 ||bgg.baidu.com^
 ||bianxian.com^
 ||bid.shanghailingye.cn^$important
-||biz.weibo.com^
 ||bj-td-menta-01-callback.advlion.com^
 ||bj.ad.track.66mobi.com^
 ||books-analytics-events.apple.com^
 ||boost-cmp.hismarttv.com^
 ||bootpreload.uve.weibo.com^$important
+||bootrealtime.uve.weibo.com^
 ||brandadsstatic.vivo.com.cn^
+||brandvideo.biz.weibo.com^
 ||browser.events.data.msn.cn^
 ||browser.events.data.msn.com^
 ||browsercfg-drcn.cloud.dbankcloud.cn^
@@ -328,6 +330,7 @@
 ||cdn.ynuf.aliapp.org^
 ||cfg.imtt.qq.com^
 ||chat1.jd.com^
+||cheka.biz.weibo.com^
 ||chiq-cloud.com^
 ||ck.ads.oppomobile.com^
 ||click.chinaliftoff.io^
@@ -401,6 +404,7 @@
 ||events.reddit.com^
 ||events.redditmedia.com^
 ||eventv1.leidong.rayenergytech.com^
+||ex.m.jd.com^
 ||fancyapi.com^
 ||fclog.baidu.com^
 ||feed-image.baidu.com^
@@ -418,7 +422,6 @@
 ||g2.ganjing.world^
 ||game.loveota.com^
 ||gdfp.gifshow.com^
-||gemini.yahoo.com^
 ||geo.yahoo.com^
 ||getui.cn^
 ||ggx.cmvideo.cn^
@@ -480,6 +483,7 @@
 ||ifacelog.iqiyi.com^
 ||ifs.tanx.com^
 ||ii.gdt.qq.com^
+||im-x.jd.com^
 ||image-ad.sm.cn^
 ||image.hpplay.cn^
 ||images.outbrainimg.com^
@@ -509,6 +513,7 @@
 ||jpush.html5.qq.com^
 ||jpush.io^
 ||jswebcollects.kugou.com^
+||kadmimage.biz.weibo.com^
 ||kde.qq.com^
 ||kepler.jd.com^
 ||kl.67it.com^
@@ -695,6 +700,8 @@
 ||pms.mb.qq.com^
 ||policy.video.ptqy.gitv.tv^
 ||pos.baidu.com^
+||preload-click.uve.weibo.com^
+||preload-impression.uve.weibo.com^
 ||prod-mediate-events.applovin.com^
 ||prom-sdkv2.jysper.net^
 ||promotion-partner.kuaishou.com^$important
@@ -757,9 +764,12 @@
 ||sdk.markmedia.com.cn^
 ||sdk.mobads.adwangmai.com^
 ||sdk.zhangyuyidong.cn^
+||sdkaction.biz.weibo.com^
 ||sdkapi.cloooud.com^
 ||sdkapp.uve.weibo.com^$important
 ||sdkauth.hpplay.cn^
+||sdkclick.biz.weibo.com^
+||sdkclick.uve.weibo.com^
 ||sdkconf.avlyun.com^
 ||sdkconfig.ad.intl.xiaomi.com^
 ||sdkconfig.ad.xiaomi.com^
@@ -767,6 +777,7 @@
 ||sdkconfig.video.qq.com^
 ||sdkg.fancyapi.com^
 ||sdklog.zhangyuyidong.cn^
+||sdkmonitor.biz.weibo.com^
 ||sdkoptedge.chinanetcenter.com^
 ||sdkreport.e.qq.com^
 ||sdktmp.hubcloud.com.cn^
@@ -777,6 +788,7 @@
 ||search5-search.ixigua.com^
 ||securemetrics.apple.com^
 ||securepubads.g.doubleclick.net^
+||seeds-sina.xycdn.com^
 ||sensors-log.dongqiudi.com^
 ||sentry.music.163.com^
 ||service.changhong.upgrade2.huan.tv^
@@ -784,6 +796,7 @@
 ||sf16-static.i18n-pglstatp.com^
 ||sf3-fe-tos.pglstatp-toutiao.com^
 ||sf6-fe-tos.pglstatp-toutiao.com^
+||sh.jd.com^
 ||shihuo-new.log.shihuocdn.cn^
 ||shihuo.log.shihuocdn.cn^
 ||shouji.sogou.com^
@@ -812,6 +825,7 @@
 ||stg-data.ads.heytapmobi.com^
 ||stun.hitv.com^
 ||success.ctobsnssdk.com^
+||sugar.zhihu.com^
 ||supply.inmobicdn.net^
 ||sv-video.play.aiseet.atianqi.com^
 ||syh-imp.cdnjtzy.com^
@@ -865,6 +879,7 @@
 ||tnc3-bjlgy.toutiaoapi.com^
 ||tobapplog.ctobsnssdk.com^
 ||toblog.ctobsnssdk.com^
+||toblog.volceapplog.com^
 ||tpa-hcdn.iqiyi.com^
 ||tpc.googlesyndication-cn.com^
 ||tpc.googlesyndication.com^
@@ -942,6 +957,7 @@
 ||virusinfo-cloudscan-cn.heytapmobi.com^
 ||vlive.qqvideo.tc.qq.com^
 ||volc.bj.ad.track.66mobi.com^
+||vs.biz.weibo.com^
 ||vungle.com^
 ||w.l.qq.com^
 ||w1.askwai.com^
@@ -949,6 +965,8 @@
 ||w1.kskwai.com^
 ||watson.microsoft.com^
 ||watson.telemetry.microsoft.com^
+||wbapp.mobile.sina.cn^
+||wbapp.uve.weibo.com^
 ||wcp.taobao.com^
 ||weather-analytics-events.apple.com^
 ||weather-community-drcn.weather.dbankcloud.cn^
@@ -1012,43 +1030,43 @@
 # 也可以关注公众号：湖中剑，保证不迷路
 # GitHub Host Start
 
-185.199.108.215              github.githubassets.com
-140.82.114.21                central.github.com
-185.199.110.133              desktop.githubusercontent.com
+185.199.110.215              github.githubassets.com
+140.82.114.22                central.github.com
+185.199.111.133              desktop.githubusercontent.com
 185.199.108.133              camo.githubusercontent.com
-185.199.111.133              github.map.fastly.net
-151.101.193.194              github.global.ssl.fastly.net
-172.194.218.192              gist.github.com
-185.199.110.153              github.io
-48.202.91.176                github.com
-20.29.134.17                 api.github.com
+185.199.110.133              github.map.fastly.net
+151.101.1.194                github.global.ssl.fastly.net
+48.202.248.40                gist.github.com
+185.199.111.153              github.io
+140.82.112.4                 github.com
+140.82.114.5                 api.github.com
 185.199.109.133              raw.githubusercontent.com
-185.199.110.133              user-images.githubusercontent.com
-185.199.110.133              favicons.githubusercontent.com
+185.199.108.133              user-images.githubusercontent.com
+185.199.111.133              favicons.githubusercontent.com
 185.199.108.133              avatars5.githubusercontent.com
 185.199.109.133              avatars4.githubusercontent.com
 185.199.111.133              avatars3.githubusercontent.com
-185.199.110.133              avatars2.githubusercontent.com
-185.199.111.133              avatars1.githubusercontent.com
-185.199.108.133              avatars0.githubusercontent.com
-185.199.109.133              avatars.githubusercontent.com
-20.29.134.24                 codeload.github.com
-16.15.244.102                github-cloud.s3.amazonaws.com
-52.217.112.74                github-com.s3.amazonaws.com
-16.15.215.228                github-production-release-asset-2e65be.s3.amazonaws.com
-16.15.244.102                github-production-user-asset-6210df.s3.amazonaws.com
-16.15.246.131                github-production-repository-file-5c1aeb.s3.amazonaws.com
-185.199.111.153              githubstatus.com
-140.82.114.17                github.community
-185.199.109.133              media.githubusercontent.com
+185.199.111.133              avatars2.githubusercontent.com
+185.199.108.133              avatars1.githubusercontent.com
+185.199.111.133              avatars0.githubusercontent.com
+185.199.111.133              avatars.githubusercontent.com
+140.82.114.9                 codeload.github.com
+16.182.18.138                github-cloud.s3.amazonaws.com
+52.217.91.128                github-com.s3.amazonaws.com
+52.217.229.34                github-production-release-asset-2e65be.s3.amazonaws.com
+52.216.204.30                github-production-user-asset-6210df.s3.amazonaws.com
+52.217.84.0                  github-production-repository-file-5c1aeb.s3.amazonaws.com
+185.199.109.153              githubstatus.com
+140.82.113.18                github.community
+185.199.111.133              media.githubusercontent.com
 185.199.110.133              objects.githubusercontent.com
 185.199.110.133              raw.github.com
-138.91.182.224               copilot-proxy.githubusercontent.com
+20.85.130.105                copilot-proxy.githubusercontent.com
 
 # Please Star : https://github.com/ineo6/hosts
 # Mirror Repo : https://gitlab.com/ineo6/hosts
 
-# Update at: 2026-12-28 17:16:29
+# Update at: 2026-12-29 04:35:40
 
 # GitHub Host End
 
@@ -1056,41 +1074,41 @@
 
 
 # Generated by Project Mjolnir
-# Date: 2026-12-28 13:18:54 UTC
+# Date: 2026-12-29 01:17:46 UTC
 # Type: IPv4 Only
 #
 # FCM Domains: mtalk.google.com, mtalk4.google.com, mtalk-staging.google.com...
 # Generated using Go TCP 5228 two-stage ranking: single-shot shortlist, then repeated handshakes scored by median RTT + loss, one IP per /24 (IPv6 /64)
 #
-# Seeds: IPv4=68, IPv6=74
+# Seeds: IPv4=66, IPv6=72
 # Selected: IPv4=12, IPv6=12
 #
 # Probe stats (TCP 5228 handshakes):
-#   192.179.26.188             median=173ms p90=483ms loss=0/20
-#   74.125.195.188             median=178ms p90=473ms loss=0/20
-#   142.250.107.188            median=179ms p90=478ms loss=0/20
-#   192.178.163.188            median=179ms p90=198ms loss=0/20
-#   172.253.117.188            median=179ms p90=471ms loss=0/20
-#   173.194.202.188            median=180ms p90=473ms loss=0/20
-#   142.251.188.188            median=182ms p90=201ms loss=0/20
-#   74.125.142.188             median=183ms p90=495ms loss=0/20
-#   173.194.43.188             median=184ms p90=496ms loss=0/20
-#   142.250.101.188            median=218ms p90=521ms loss=0/20
-#   108.177.98.188             median=175ms p90=486ms loss=1/20
-#   173.194.203.188            median=179ms p90=479ms loss=1/20
+#   142.250.101.188            median=163ms p90=181ms loss=0/20
+#   192.179.30.188             median=166ms p90=183ms loss=0/20
+#   173.194.202.188            median=169ms p90=181ms loss=0/20
+#   74.125.199.188             median=170ms p90=192ms loss=0/20
+#   74.125.20.188              median=170ms p90=190ms loss=0/20
+#   172.217.78.188             median=170ms p90=187ms loss=0/20
+#   74.125.135.188             median=171ms p90=468ms loss=0/20
+#   172.253.117.188            median=172ms p90=187ms loss=0/20
+#   142.250.99.188             median=173ms p90=180ms loss=0/20
+#   142.250.107.188            median=173ms p90=195ms loss=0/20
+#   74.125.142.188             median=174ms p90=198ms loss=0/20
+#   192.178.163.188            median=174ms p90=197ms loss=0/20
 
-192.179.26.188 mtalk.google.com
-74.125.195.188 mtalk4.google.com
-142.250.107.188 mtalk-staging.google.com
-192.178.163.188 mtalk-dev.google.com
-172.253.117.188 alt1-mtalk.google.com
-173.194.202.188 alt2-mtalk.google.com
-142.251.188.188 alt3-mtalk.google.com
-74.125.142.188 alt4-mtalk.google.com
-173.194.43.188 alt5-mtalk.google.com
-142.250.101.188 alt6-mtalk.google.com
-108.177.98.188 alt7-mtalk.google.com
-173.194.203.188 alt8-mtalk.google.com
+142.250.101.188 mtalk.google.com
+192.179.30.188 mtalk4.google.com
+173.194.202.188 mtalk-staging.google.com
+74.125.199.188 mtalk-dev.google.com
+74.125.20.188 alt1-mtalk.google.com
+172.217.78.188 alt2-mtalk.google.com
+74.125.135.188 alt3-mtalk.google.com
+172.253.117.188 alt4-mtalk.google.com
+142.250.99.188 alt5-mtalk.google.com
+142.250.107.188 alt6-mtalk.google.com
+74.125.142.188 alt7-mtalk.google.com
+192.178.163.188 alt8-mtalk.google.com
 
 
 
@@ -1098,7 +1116,7 @@
 ! Title: shiyi 补充集（GOODBYEADS 补充规则）
 ! Homepage: https://github.com/liuzq2002/shiyi
 ! Description: 由 scripts/sync_shiyi.py 自动生成，请勿手工编辑
-! Updated: 2026-12-28
+! Updated: 2026-12-29
 ! 拦截 1080 条 / 放行 114 条（已剔除与手工规则重复 0 条、误杀保护 1 条）
 !
 ! ===================== 拦截规则 =====================
