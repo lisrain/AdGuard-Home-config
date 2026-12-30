@@ -1,9 +1,9 @@
 !Title: AWAvenue Ads Rule
 !--------------------------------------
-!Total lines: 1018
+!Total lines: 1029
 !Version: 1.8.0-release
-!Update time: 2026-12-29 02:52:01 UTC+8
-!Update content: 新增拦截京x、淘x广告监测与隐私上报域名
+!Update time: 2026-12-30 22:03:39 UTC+8
+!Update content: 细分拦截极光广告sdk域名
 
 !Homepage: https://github.com/TG-Twilight/AWAvenue-Ads-Rule
 !License: https://github.com/TG-Twilight/AWAvenue-Ads-Rule/blob/main/LICENSE
@@ -293,6 +293,7 @@
 ||bid.shanghailingye.cn^$important
 ||bj-td-menta-01-callback.advlion.com^
 ||bj.ad.track.66mobi.com^
+||bjuser.jpush.cn^
 ||books-analytics-events.apple.com^
 ||boost-cmp.hismarttv.com^
 ||bootpreload.uve.weibo.com^$important
@@ -328,6 +329,8 @@
 ||cdn.iads.unitychina.cn^
 ||cdn.liftoff-creatives.io^
 ||cdn.ynuf.aliapp.org^
+||ce3e75d5-ipv6.jpush.cn^
+||ce3e75d5.jpush.cn^
 ||cfg.imtt.qq.com^
 ||chat1.jd.com^
 ||cheka.biz.weibo.com^
@@ -354,6 +357,7 @@
 ||conf.hpplay.cn^
 ||config.chsmarttv.com^
 ||config.inmobi.com^
+||config.jpush.cn^
 ||config.unityads.unity3d.com^
 ||cpc-service-square.aiclk.com^
 ||cpro.baidustatic.com^
@@ -484,6 +488,7 @@
 ||ifs.tanx.com^
 ||ii.gdt.qq.com^
 ||im-x.jd.com^
+||im64.jpush.cn^
 ||image-ad.sm.cn^
 ||image.hpplay.cn^
 ||images.outbrainimg.com^
@@ -507,9 +512,7 @@
 ||ixav-cse.avlyun.com^
 ||iyfbodn.com^
 ||janapi.jd.com^
-||jiguang.cn^
 ||jp.ad.gameley.com^
-||jpush.cn^
 ||jpush.html5.qq.com^
 ||jpush.io^
 ||jswebcollects.kugou.com^
@@ -738,6 +741,7 @@
 ||rtb.adxsenmeng.com^
 ||rtb.voiceads.cn^
 ||s.amazon-adsystem.com^
+||s.jpush.cn^
 ||s1.cdn-sg.advlion.com^
 ||s8t.teads.tv^
 ||saad.ms.zhangyue.net^
@@ -801,6 +805,7 @@
 ||shihuo.log.shihuocdn.cn^
 ||shouji.sogou.com^
 ||sigmob.com^
+||sis-ipv6.jpush.cn^
 ||skdisplay.jd.com^
 ||sl.hpplay.cn^
 ||slb-p2p.vcloud.ks-live.com^
@@ -811,6 +816,8 @@
 ||sngmta.qq.com^
 ||snowflake.qq.com^
 ||ssapi.anythinktech.com^
+||ssp-sdk-api.jiguang.cn^
+||ssp-sdk-status.jiguang.cn^
 ||ssp.cloooud.com^
 ||staging-notify.sec.miui.com^
 ||stat.dongqiudi.com^
@@ -820,6 +827,8 @@
 ||static.fancyapi.com^
 ||statichf.shihuocdn.cn^
 ||statics.woozooo.com^
+||stats-ipv6.jpush.cn^
+||stats.jpush.cn^
 ||stats.wp.com^
 ||statsigapi.net^
 ||stg-data.ads.heytapmobi.com^
@@ -897,6 +906,7 @@
 ||tracking-adnet.vivo.com.cn^
 ||tracking.miui.com^
 ||tracking.rus.miui.com^
+||tsis.jpush.cn^
 ||tstatic.66mobi.com^
 ||tuiguang.meitu.com^
 ||tvapp.hpplay.cn^
@@ -931,6 +941,7 @@
 ||upgrade-update.hismarttv.com^
 ||uranus.jd.com^
 ||us.l.qq.com^
+||user.jpush.cn^
 ||usr-api.aiclk.com^
 ||utoken.umeng.com^
 ||v.110route.cn^
@@ -1032,41 +1043,41 @@
 
 185.199.111.215              github.githubassets.com
 140.82.113.21                central.github.com
-185.199.110.133              desktop.githubusercontent.com
-185.199.109.133              camo.githubusercontent.com
+185.199.108.133              desktop.githubusercontent.com
+185.199.108.133              camo.githubusercontent.com
 185.199.110.133              github.map.fastly.net
-151.101.193.194              github.global.ssl.fastly.net
-40.121.125.32                gist.github.com
-185.199.108.153              github.io
-40.121.125.208               github.com
-140.82.114.5                 api.github.com
-185.199.110.133              raw.githubusercontent.com
-185.199.110.133              user-images.githubusercontent.com
-185.199.110.133              favicons.githubusercontent.com
-185.199.108.133              avatars5.githubusercontent.com
-185.199.108.133              avatars4.githubusercontent.com
+151.101.129.194              github.global.ssl.fastly.net
+140.82.113.4                 gist.github.com
+185.199.111.153              github.io
+140.82.114.3                 github.com
+140.82.113.6                 api.github.com
+185.199.108.133              raw.githubusercontent.com
+185.199.111.133              user-images.githubusercontent.com
+185.199.111.133              favicons.githubusercontent.com
+185.199.111.133              avatars5.githubusercontent.com
+185.199.110.133              avatars4.githubusercontent.com
 185.199.109.133              avatars3.githubusercontent.com
-185.199.111.133              avatars2.githubusercontent.com
-185.199.110.133              avatars1.githubusercontent.com
-185.199.110.133              avatars0.githubusercontent.com
-185.199.108.133              avatars.githubusercontent.com
-140.82.113.10                codeload.github.com
-16.15.191.198                github-cloud.s3.amazonaws.com
-16.15.228.83                 github-com.s3.amazonaws.com
-16.15.236.217                github-production-release-asset-2e65be.s3.amazonaws.com
-16.15.171.207                github-production-user-asset-6210df.s3.amazonaws.com
-16.182.64.186                github-production-repository-file-5c1aeb.s3.amazonaws.com
-185.199.108.153              githubstatus.com
-140.82.113.18                github.community
-185.199.111.133              media.githubusercontent.com
-185.199.110.133              objects.githubusercontent.com
-185.199.110.133              raw.github.com
-20.85.130.105                copilot-proxy.githubusercontent.com
+185.199.109.133              avatars2.githubusercontent.com
+185.199.108.133              avatars1.githubusercontent.com
+185.199.109.133              avatars0.githubusercontent.com
+185.199.111.133              avatars.githubusercontent.com
+140.82.114.9                 codeload.github.com
+16.15.253.152                github-cloud.s3.amazonaws.com
+16.15.255.165                github-com.s3.amazonaws.com
+16.15.254.116                github-production-release-asset-2e65be.s3.amazonaws.com
+16.15.255.165                github-production-user-asset-6210df.s3.amazonaws.com
+16.15.164.111                github-production-repository-file-5c1aeb.s3.amazonaws.com
+185.199.110.153              githubstatus.com
+140.82.113.17                github.community
+185.199.109.133              media.githubusercontent.com
+185.199.108.133              objects.githubusercontent.com
+185.199.108.133              raw.github.com
+4.249.131.160                copilot-proxy.githubusercontent.com
 
 # Please Star : https://github.com/ineo6/hosts
 # Mirror Repo : https://gitlab.com/ineo6/hosts
 
-# Update at: 2026-12-30 06:01:32
+# Update at: 2026-12-30 19:31:53
 
 # GitHub Host End
 
@@ -1074,41 +1085,41 @@
 
 
 # Generated by Project Mjolnir
-# Date: 2026-12-29 19:17:37 UTC
+# Date: 2026-12-30 13:18:12 UTC
 # Type: IPv4 Only
 #
 # FCM Domains: mtalk.google.com, mtalk4.google.com, mtalk-staging.google.com...
 # Generated using Go TCP 5228 two-stage ranking: single-shot shortlist, then repeated handshakes scored by median RTT + loss, one IP per /24 (IPv6 /64)
 #
-# Seeds: IPv4=72, IPv6=79
+# Seeds: IPv4=77, IPv6=75
 # Selected: IPv4=12, IPv6=12
 #
 # Probe stats (TCP 5228 handshakes):
-#   142.250.101.188            median=162ms p90=167ms loss=0/20
-#   192.179.30.188             median=166ms p90=183ms loss=0/20
-#   142.251.2.188              median=166ms p90=175ms loss=0/20
-#   74.125.135.188             median=167ms p90=190ms loss=0/20
-#   173.194.202.188            median=168ms p90=192ms loss=0/20
-#   172.217.78.188             median=169ms p90=179ms loss=0/20
-#   142.250.99.188             median=171ms p90=180ms loss=0/20
-#   173.194.203.188            median=172ms p90=194ms loss=0/20
-#   74.125.142.188             median=173ms p90=192ms loss=0/20
-#   192.179.26.188             median=173ms p90=194ms loss=0/20
-#   173.194.43.188             median=174ms p90=180ms loss=0/20
-#   74.125.195.188             median=174ms p90=194ms loss=0/20
+#   74.125.137.188             median=165ms p90=467ms loss=0/20
+#   142.250.101.188            median=169ms p90=187ms loss=0/20
+#   172.217.78.188             median=171ms p90=192ms loss=0/20
+#   142.250.99.188             median=177ms p90=479ms loss=0/20
+#   74.125.135.188             median=177ms p90=481ms loss=0/20
+#   173.194.202.188            median=178ms p90=482ms loss=0/20
+#   74.125.195.188             median=178ms p90=477ms loss=0/20
+#   142.251.188.188            median=178ms p90=195ms loss=0/20
+#   74.125.142.188             median=178ms p90=478ms loss=0/20
+#   74.125.199.188             median=180ms p90=479ms loss=0/20
+#   192.178.163.188            median=180ms p90=483ms loss=0/20
+#   108.177.98.188             median=180ms p90=475ms loss=0/20
 
-142.250.101.188 mtalk.google.com
-192.179.30.188 mtalk4.google.com
-142.251.2.188 mtalk-staging.google.com
-74.125.135.188 mtalk-dev.google.com
-173.194.202.188 alt1-mtalk.google.com
-172.217.78.188 alt2-mtalk.google.com
-142.250.99.188 alt3-mtalk.google.com
-173.194.203.188 alt4-mtalk.google.com
+74.125.137.188 mtalk.google.com
+142.250.101.188 mtalk4.google.com
+172.217.78.188 mtalk-staging.google.com
+142.250.99.188 mtalk-dev.google.com
+74.125.135.188 alt1-mtalk.google.com
+173.194.202.188 alt2-mtalk.google.com
+74.125.195.188 alt3-mtalk.google.com
+142.251.188.188 alt4-mtalk.google.com
 74.125.142.188 alt5-mtalk.google.com
-192.179.26.188 alt6-mtalk.google.com
-173.194.43.188 alt7-mtalk.google.com
-74.125.195.188 alt8-mtalk.google.com
+74.125.199.188 alt6-mtalk.google.com
+192.178.163.188 alt7-mtalk.google.com
+108.177.98.188 alt8-mtalk.google.com
 
 
 
